@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Callback — AktAnimasi Auto Uploader</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 28px; }
+    code, pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 8px; display: block; overflow-x: auto; word-break: break-all; }
+    button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background: #0284c7; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>OAuth Callback TikTok</h1>
+    <p id="status">Memeriksa parameter otorisasi...</p>
+    <pre id="codeBox"></pre>
+    <button id="copyBtn" style="display:none;" onclick="copyCode()">Salin Authorization Code</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const err = params.get("error");
+    const statusEl = document.getElementById("status");
+    const boxEl = document.getElementById("codeBox");
+    const btnEl = document.getElementById("copyBtn");
+
+    if (code) {
+      statusEl.textContent = "Login berhasil! Salin authorization code di bawah ini ke skrip lokal Anda:";
+      boxEl.textContent = code;
+      btnEl.style.display = "inline-block";
+    } else if (err) {
+      statusEl.textContent = "Otorisasi gagal: " + err;
+      boxEl.textContent = params.get("error_description") || window.location.search;
+    } else {
+      statusEl.textContent = "Halaman callback siap menerima redirect OAuth dari TikTok.";
+      boxEl.textContent = window.location.href;
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(boxEl.textContent);
+      btnEl.textContent = "Tersalin!";
+    }
+  </script>
+</body>
+</html>
